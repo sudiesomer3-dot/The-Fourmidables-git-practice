@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriMaster | Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand">AgriMaster</span>
+    <div class="topbar-right">
+      <span id="user-label" class="muted"></span>
+      <button id="logout-btn" class="btn-outline">Log out</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Weather strip (Open-Meteo API) -->
+    <section id="weather" class="card weather">
+      <span class="muted">Loading weather…</span>
+    </section>
+
+    <!-- One card per bed -->
+    <section id="beds" class="bed-grid"></section>
+
+    <section class="card">
+      <h2>Irrigation today</h2>
+      <ul id="irrigation" class="plain-list"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Alerts</h2>
+      <ul id="alerts" class="plain-list"></ul>
+    </section>
+
+    <p id="last-updated" class="muted small"></p>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/weather.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

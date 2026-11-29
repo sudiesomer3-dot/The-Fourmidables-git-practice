@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriMaster | Log in</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <h1>AgriMaster</h1>
+    <p class="subtitle">Sign in to view your farm</p>
+
+    <form id="login-form" novalidate>
+      <label for="user-id">User ID</label>
+      <input id="user-id" type="text" placeholder="Enter your user ID" autocomplete="username">
+      <p id="login-error" class="error" hidden></p>
+      <button type="submit" class="btn-primary">Log in</button>
+    </form>
+
+    <p class="hint">Demo IDs: <code>sponsor</code>, <code>fourmidables</code></p>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.getElementById('login-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const id = document.getElementById('user-id').value.trim();
+      const err = document.getElementById('login-error');
+      if (Auth.login(id)) {
+        window.location.href = 'dashboard.html';
+      } else {
+        err.textContent = id ? 'User ID not recognized.' : 'Please enter your user ID.';
+        err.hidden = false;
+      }
+    });
+    // Already logged in? Skip straight to the dashboard.
+    if (Auth.currentUser()) window.location.href = 'dashboard.html';
+  </script>
+</body>
+</html>
